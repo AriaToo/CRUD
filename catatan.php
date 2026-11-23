@@ -1,6 +1,9 @@
 <?php
 require "scripts.php";
-$mahasiswa = query("SELECT * FROM daigoku");
+$mahasiswa = query("SELECT * FROM daigoku ORDER BY id DESC");
+if (isset($_POST["find"])) {
+    $mahasiswa = find($_POST["keyword"]);
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -13,6 +16,11 @@ $mahasiswa = query("SELECT * FROM daigoku");
     <h1>Daftar Mahasiswa</h1>
 
     <a href="add.php">Tambah Data</a>
+
+    <form action="" method="POST">
+        <input type="text" name="keyword" autofocus placeholder="Cari Data" autocomplete="off">
+        <button type="submit" name="find">Find</button>
+    </form>
 
 	<table border="1" cellpadding="10" cellspacing="0">
 	    <tr>

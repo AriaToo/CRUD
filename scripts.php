@@ -59,4 +59,9 @@ function edit($value) {
 
     return mysqli_affected_rows($db);
 }
+
+function find($keyword) {
+    $search = "SELECT * FROM daigoku WHERE nama LIKE '%$keyword%' OR nrp LIKE '%$keyword$' OR email LIKE '%$keyword%' OR jurusan LIKE '%$keyword%'";
+    return query($search);
+}
 ?>
