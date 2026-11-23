@@ -30,7 +30,7 @@ $mahasiswa = query("SELECT * FROM daigoku");
                 <?php $no++; ?>
           		<td><?= $no ?></td>
           		<td>
-                    <a href="">Edit</a>
+                    <a href="ubah.php?id=<?= $data->id;?>">Edit</a>
                     <a href="hapus.php?id=<?= $data->id; ?>" onclick="return confirm('Konfirmasi Penghapusan Data?')">Delete</a>
                 </td>
           		<td><img src="img/HoshimachiSuisei.png" width="50px" alt=""></td>

@@ -37,4 +37,26 @@ function del($id) {
     mysqli_query($db, "DELETE FROM daigoku WHERE id = $id");
     return mysqli_affected_rows($db);
 }
+
+function edit($value) {
+    global $db;
+    $id = $value["id"];
+    $nrp = htmlspecialchars($value["nrp"]);
+    $nama = htmlspecialchars($value["nama"]);
+    $email = htmlspecialchars($value["email"]);
+    $jurusan = htmlspecialchars($value["jurusan"]);
+    $gambar = htmlspecialchars($value["gambar"]);
+
+    $insert = "UPDATE daigoku SET
+                nrp = '$nrp',
+                nama = '$nama',
+                email = '$email',
+                jurusan = '$jurusan',
+                gambar = '$gambar'
+            WHERE id = $id
+                ";
+    mysqli_query($db, $insert);
+
+    return mysqli_affected_rows($db);
+}
 ?>
