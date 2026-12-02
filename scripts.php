@@ -22,7 +22,11 @@ function add($value)
     $nama = htmlspecialchars($value["nama"]);
     $email = htmlspecialchars($value["email"]);
     $jurusan = htmlspecialchars($value["jurusan"]);
-    $gambar = htmlspecialchars($value["gambar"]);
+    $gambar = upload();
+    if ($gambar === false ){
+      return false;
+    }
+
 
     $insert = "INSERT INTO daigoku VALUES
             (NULL, '$nrp', '$nama', '$email', '$jurusan', '$gambar')
@@ -30,6 +34,12 @@ function add($value)
     mysqli_query($db, $insert);
 
     return mysqli_affected_rows($db);
+}
+
+function upload() {
+  $fileName = $_FILES['gambar']['name'];
+  $fileSize = $_FILES['gambar']['size'];
+  $fileError = $_FILES['gambar']['error'];
 }
 
 function del($id) {

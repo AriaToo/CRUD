@@ -32,7 +32,7 @@ if (isset($_POST["submit"])) {
 
 <h1>Ubah Data Murid</h1>
 
-<form action="" method="post">
+<form action="" method="post" enctype="multipart/form-data">
     <input type="hidden" name="id" value="<?= $ganti->id; ?>">
     <ul>
         <li>
@@ -53,7 +53,7 @@ if (isset($_POST["submit"])) {
         </li>
         <li>
             <label for="gambar">Gambar : </label>
-            <input type="text" name="gambar" id="gambar" required value="<?= $ganti->gambar; ?>">
+            <input type="file" name="gambar" id="gambar" required value="<?= $ganti->gambar; ?>">
         </li>
         <li>
             <button type="submit" name="submit">Ubah</button>
