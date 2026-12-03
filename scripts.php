@@ -23,10 +23,10 @@ function add($value)
     $email = htmlspecialchars($value["email"]);
     $jurusan = htmlspecialchars($value["jurusan"]);
     $gambar = upload();
-    if ($gambar === false ){
+
+    if (!$gambar){
       return false;
     }
-
 
     $insert = "INSERT INTO daigoku VALUES
             (NULL, '$nrp', '$nama', '$email', '$jurusan', '$gambar')
@@ -40,6 +40,33 @@ function upload() {
   $fileName = $_FILES['gambar']['name'];
   $fileSize = $_FILES['gambar']['size'];
   $fileError = $_FILES['gambar']['error'];
+  $tmpName = $_FILES['gambar']['tmp_name'];
+
+  if ($fileError === 4){
+      echo "<script>
+                alert('Pilih satu gambar terlebih dahulu');
+            </script>";
+    return false;
+  }
+  $validimgext = ['jpg', 'jpeg', 'png'];
+  $imgext = explode('.', $fileName);
+  $extconv = strtolower(end($imgext));
+  if (!in_array($extconv, $validimgext)){
+      echo "<script>
+                alert('Gambar yang dipilih harus berupa jpg, jpeg, dan png!');
+            </script>";
+            return false;
+  }
+  if ($fileSize > 5000000) {
+      echo "<script>
+                alert('Gambar yang anda pilih terlalu besar!');
+            </script>";
+  }
+  $newFileName = uniqid();
+  $newFileName .= '.';
+  $newFileName .= $extconv;
+  move_uploaded_file($tmpName, 'img/' . $fileName);
+  return $newFileName;
 }
 
 function del($id) {
@@ -55,7 +82,11 @@ function edit($value) {
     $nama = htmlspecialchars($value["nama"]);
     $email = htmlspecialchars($value["email"]);
     $jurusan = htmlspecialchars($value["jurusan"]);
-    $gambar = htmlspecialchars($value["gambar"]);
+    if($_FILES['gambar']['error'] === 4){
+    $gambarLama = htmlspecialchars($value["gambarLama"]);
+    } else {
+        $gambar = upload();
+    }
 
     $insert = "UPDATE daigoku SET
                 nrp = '$nrp',

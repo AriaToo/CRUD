@@ -34,6 +34,7 @@ if (isset($_POST["submit"])) {
 
 <form action="" method="post" enctype="multipart/form-data">
     <input type="hidden" name="id" value="<?= $ganti->id; ?>">
+    <input type="hidden" name="gambarLama" value="<?= $ganti->gambar; ?>">
     <ul>
         <li>
             <label for="nrp">NRP : </label>
@@ -53,7 +54,8 @@ if (isset($_POST["submit"])) {
         </li>
         <li>
             <label for="gambar">Gambar : </label>
-            <input type="file" name="gambar" id="gambar" required value="<?= $ganti->gambar; ?>">
+            <img src="img/ <?= $ganti->gambar; ?>" width="50px" alt="">
+            <input type="file" name="gambar" id="gambar" required>
         </li>
         <li>
             <button type="submit" name="submit">Ubah</button>
