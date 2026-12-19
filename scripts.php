@@ -61,11 +61,12 @@ function upload() {
       echo "<script>
                 alert('Gambar yang anda pilih terlalu besar!');
             </script>";
+            return false;
   }
   $newFileName = uniqid();
   $newFileName .= '.';
   $newFileName .= $extconv;
-  move_uploaded_file($tmpName, 'img/' . $fileName);
+  move_uploaded_file($tmpName, 'img/' . $newFileName);
   return $newFileName;
 }
 
@@ -82,8 +83,9 @@ function edit($value) {
     $nama = htmlspecialchars($value["nama"]);
     $email = htmlspecialchars($value["email"]);
     $jurusan = htmlspecialchars($value["jurusan"]);
-    if($_FILES['gambar']['error'] === 4){
     $gambarLama = htmlspecialchars($value["gambarLama"]);
+    if($_FILES['gambar']['error'] === UPLOAD_ERR_NO_FILE){
+        $gambar = $gambarLama;
     } else {
         $gambar = upload();
     }

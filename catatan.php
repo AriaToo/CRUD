@@ -41,7 +41,7 @@ if (isset($_POST["find"])) {
                     <a href="ubah.php?id=<?= $data->id;?>">Edit</a>
                     <a href="hapus.php?id=<?= $data->id; ?>" onclick="return confirm('Konfirmasi Penghapusan Data?')">Delete</a>
                 </td>
-          		<td><img src="img/HoshimachiSuisei.png" width="50px" alt=""></td>
+          		<td><img src="img/<?= $data->gambar; ?>" width="50px" alt=""></td>
           		<td><?= $data->nrp ?></td>
           		<td><?= $data->nama ?></td>
           		<td><?= $data->email ?></td>

@@ -54,8 +54,8 @@ if (isset($_POST["submit"])) {
         </li>
         <li>
             <label for="gambar">Gambar : </label>
-            <img src="img/ <?= $ganti->gambar; ?>" width="50px" alt="">
-            <input type="file" name="gambar" id="gambar" required>
+            <img src="img/<?= $ganti->gambar; ?>" width="50px" alt="">
+            <input type="file" name="gambar" id="gambar" >
         </li>
         <li>
             <button type="submit" name="submit">Ubah</button>
